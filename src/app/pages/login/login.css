@@ -1,0 +1,111 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 36px 0;
+}
+
+.login-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 24px;
+}
+
+.identity-panel,
+.auth-panel {
+  padding: 28px;
+}
+
+.identity-panel {
+  background:
+    linear-gradient(130deg, rgba(11, 95, 255, 0.09), rgba(15, 23, 42, 0.02)),
+    #ffffff;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.identity-panel h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-bottom: 8px;
+}
+
+.identity-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.identity-point {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.identity-point h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.identity-point p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-header {
+  margin-bottom: 22px;
+}
+
+.auth-header h2 {
+  margin-bottom: 4px;
+  font-size: 26px;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.validation-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.error-banner {
+  margin-bottom: 16px;
+  background: rgba(198, 40, 40, 0.1);
+  border: 1px solid rgba(198, 40, 40, 0.35);
+  color: #7b1f1f;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.footer-note {
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .login-content {
+    grid-template-columns: 1fr;
+  }
+}

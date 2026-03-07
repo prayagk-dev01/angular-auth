@@ -1,0 +1,81 @@
+<main class="login-page">
+  <section class="login-content app-shell">
+    <aside class="identity-panel surface">
+      <p class="eyebrow">Secure Access Gateway</p>
+      <h1>Enterprise Secure Platform</h1>
+      <p class="muted">
+        Unified identity, policy enforcement, and observability for protected APIs.
+      </p>
+
+      <div class="identity-grid">
+        <article class="identity-point">
+          <h3>99.97%</h3>
+          <p>Identity service uptime (30 day window)</p>
+        </article>
+        <article class="identity-point">
+          <h3>2FA + JWT</h3>
+          <p>Layered auth controls for regulated workloads</p>
+        </article>
+        <article class="identity-point">
+          <h3>24/7 SOC</h3>
+          <p>Continuous monitoring with active incident response</p>
+        </article>
+      </div>
+    </aside>
+
+    <section class="auth-panel surface">
+      <div class="auth-header">
+        <h2>Sign In</h2>
+        <p class="muted">Use your enterprise credentials to continue.</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            class="input-control"
+            formControlName="username"
+            [class.input-error]="usernameControl?.invalid && usernameControl?.touched"
+            placeholder="e.g. admin.ops"
+            autocomplete="username"
+          />
+          @if (usernameControl?.invalid && usernameControl?.touched) {
+            <small class="validation-error">Username is required.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="input-control"
+            formControlName="password"
+            [class.input-error]="passwordControl?.invalid && passwordControl?.touched"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+          @if (passwordControl?.invalid && passwordControl?.touched) {
+            <small class="validation-error">Password is required.</small>
+          }
+        </div>
+
+        @if (error) {
+          <div class="error-banner" role="alert">
+            {{ error }}
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary login-btn" [disabled]="loading || form.invalid">
+          {{ loading ? 'Signing in...' : 'Sign In Securely' }}
+        </button>
+      </form>
+
+      <p class="footer-note muted">
+        By continuing, you agree to organizational access and audit policies.
+      </p>
+    </section>
+  </section>
+</main>

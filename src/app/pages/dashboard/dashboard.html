@@ -1,0 +1,67 @@
+<main class="dashboard-page">
+  <section class="app-shell dashboard-shell">
+    <header class="dashboard-header surface">
+      <div>
+        <p class="eyebrow">Operations Console</p>
+        <h1>Security Dashboard</h1>
+        <p class="muted">Live overview of access posture and policy execution.</p>
+      </div>
+      <div class="user-box">
+        <div>
+          <p class="user-name">{{ username || 'Unknown User' }}</p>
+          <p class="muted user-role">{{ role || 'No Role' }}</p>
+        </div>
+        <button class="btn btn-secondary" (click)="logout()">Sign Out</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      @for (card of metricCards; track card.title) {
+        <article class="kpi-card surface">
+          <p class="muted">{{ card.title }}</p>
+          <h2>{{ card.value }}</h2>
+          <p
+            class="trend"
+            [class.trend-positive]="card.trendType === 'positive'"
+            [class.trend-warning]="card.trendType === 'warning'"
+          >
+            {{ card.trend }}
+          </p>
+        </article>
+      }
+    </section>
+
+    <section class="content-grid">
+      <article class="surface panel">
+        <div class="panel-header">
+          <h3>Protected API Actions</h3>
+          <p class="muted">Run checks against secured backend endpoints.</p>
+        </div>
+
+        <button class="btn btn-primary" (click)="callPolicyApi()" [disabled]="loading">
+          {{ loading ? 'Checking policy...' : 'Run Policy API Health Check' }}
+        </button>
+
+        @if (message) {
+          <div class="api-message" role="status">{{ message }}</div>
+        }
+      </article>
+
+      <article class="surface panel">
+        <div class="panel-header">
+          <h3>Recent Security Activity</h3>
+          <p class="muted">Key events from identity and audit systems.</p>
+        </div>
+
+        <ul class="activity-list">
+          @for (item of recentActivity; track item.timestamp + item.description) {
+            <li>
+              <p class="activity-description">{{ item.description }}</p>
+              <p class="muted activity-meta">{{ item.timestamp }} - {{ item.actor }}</p>
+            </li>
+          }
+        </ul>
+      </article>
+    </section>
+  </section>
+</main>
