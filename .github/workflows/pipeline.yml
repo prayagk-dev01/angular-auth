@@ -1,0 +1,35 @@
+name: Angular CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev
+      - master
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Angular App
+        run: npm run build -- --configuration production
+
+      - name: Deploy DEV
+        if: github.ref == 'refs/heads/dev'
+        run: echo "Deploying to DEV environment"
+
+      - name: Deploy Production
+        if: github.ref == 'refs/heads/master'
+        run: echo "Deploying to Production"
