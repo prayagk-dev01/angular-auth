@@ -1,59 +1,20 @@
-# AngularAuth
+# Angular authentication
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.5.
+An Angular 20 client with a login form, a guarded dashboard and an HTTP interceptor.
 
-## Development server
+## Local setup
 
-To start a local development server, run:
+Use Node.js 22.12 or later in the 22.x series and npm. Start a compatible API at `http://localhost:5286/api` or edit the base URL in [AuthService](src/app/services/auth.service.ts). Allow requests from the local Angular origin in your API’s CORS settings.
 
-```bash
-ng serve
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [the application](http://localhost:4200). The root route redirects to `/login`. The client posts `username` and `password` to `/api/auth/login` and expects `accessToken`, `refreshToken` and a `user` object with `id`, `name` and `role`.
 
-## Code scaffolding
+## Check the flow
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Visit `/dashboard` before signing in to check the guard. Sign in with a test account, reload the dashboard, then log out and revisit the protected URL. The demo stores tokens in local storage. The API must independently authorize each protected request.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Run `npm run build` to compile the app and `npm test` to launch the test runner.
